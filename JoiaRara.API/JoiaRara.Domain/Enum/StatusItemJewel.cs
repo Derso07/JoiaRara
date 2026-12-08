@@ -5,5 +5,6 @@ public enum StatusItemJewel
     Sold,
     Damaged,
     Returned,
-    ReturnedAndDamaged
+    ReturnedAndDamaged,
+    Available
 }

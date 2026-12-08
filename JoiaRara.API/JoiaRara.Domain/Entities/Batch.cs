@@ -32,13 +32,16 @@ public class Batch : Entity
     public Guid SellerId { get; private set; }
     public User Seller { get; private set; }
 
-    public ICollection<ItemBatch> ItemBatches { get; private set; }
-    
-    public void AddItem(int quantity, int quantitySold, int quantityreturned, StatusItemJewel statusItemJewel, Guid batchId, Guid  jewelId)
+    public IReadOnlyCollection<ItemBatch> ItemBatches => _itemBatches.AsReadOnly();
+
+    public void AddItem(Guid jewelId, int quantity)
     {
+        if (_itemBatches.Any(i => i.JewelId == jewelId))
+            throw new DomainException("Esta joia já foi adicionada ao lote.");
+
         var item = new ItemBatch(
             Guid.NewGuid(), DateTime.UtcNow, DateTime.UtcNow,
-            quantity, quantitySold, quantityreturned, statusItemJewel, batchId, jewelId);
+            quantity, Id, jewelId);
 
         _itemBatches.Add(item);
     }
