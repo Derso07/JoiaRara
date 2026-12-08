@@ -1,6 +1,4 @@
-﻿using JoiaRara.Domain.Entities;
-using JoiaRara.Domain.Enum;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace JoiaRara.Infrastructure.Configuration;

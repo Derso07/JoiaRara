@@ -2,6 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
+namespace JoiaRara.Infrastructure.Configuration;
+
 public class BatchConfiguration : IEntityTypeConfiguration<Batch>
 {
     public void Configure(EntityTypeBuilder<Batch> builder)
@@ -39,9 +41,5 @@ public class BatchConfiguration : IEntityTypeConfiguration<Batch>
             .HasForeignKey(b => b.SellerId)
             .OnDelete(DeleteBehavior.Restrict);
         
-        builder.HasIndex(b => new { b.SupplierId, b.SellerId })
-            .IsUnique();
-        
-        builder.HasIndex(b => b.SellerId);
     }
 }
