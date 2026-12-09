@@ -13,6 +13,8 @@ public class BatchConfiguration : IEntityTypeConfiguration<Batch>
         builder.HasKey(b => b.Id);
         builder.Property(b => b.Id).ValueGeneratedNever();
 
+        builder.Navigation(b => b.ItemBatches).HasField("_itemBatches");
+            
         builder.Property(b => b.BatchCode)
             .IsRequired()
             .HasMaxLength(100);

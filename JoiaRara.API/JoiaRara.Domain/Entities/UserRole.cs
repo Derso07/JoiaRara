@@ -1,9 +1,15 @@
 ﻿namespace JoiaRara.Domain.Entities;
 
-public class UserRole(Guid id, DateTime creatOn, DateTime modifyOn, Guid userId)
-    : Entity(id, creatOn, modifyOn)
+public class UserRole : Entity
 {
-    public Guid UserId { get; set; } = userId;
-    public UserRoleType UserRoleType { get; set; }
+
+    public UserRole(Guid id, DateTime creatOn, DateTime modifyOn, Guid guid, UserRoleType userRoleType)
+    :base (id, creatOn, modifyOn)
+    {
+        UserRoleType = userRoleType;
+    }
     
+    public UserRoleType UserRoleType { get; private set; }
+    public User User { get; set; }
+    public Guid UserId { get; set; }
 }

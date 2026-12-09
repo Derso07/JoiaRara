@@ -1,7 +1,10 @@
-﻿namespace JoiaRara.Domain.Entities;
+﻿using JoiaRara.Domain.Exceptions;
+
+namespace JoiaRara.Domain.Entities;
 
 public class Payment : Entity
 {
+   
     protected Payment()
     {
         
@@ -11,10 +14,13 @@ public class Payment : Entity
         DateTime paymentDate, Guid saleId, decimal amountPaid)
         : base(id, creatOn, modifyOn)
     {
+        if (amountPaid <= 0)
+            throw new DomainException("O valor do pagamento deve ser maior que zero.");
+        
         PaymentMethod = paymentMethod;
         PaymentDate = paymentDate;
         SaleId = saleId;
-        AmountPaid = amountPaid > 0 ? amountPaid : 0;
+        AmountPaid = amountPaid;
     }
 
     public decimal AmountPaid { get; private set; }
